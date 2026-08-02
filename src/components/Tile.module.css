@@ -1,0 +1,91 @@
+.tile {
+  --tile-w: 44px;
+  --tile-h: calc(var(--tile-w) * 1.4);
+  position: relative;
+  display: inline-block;
+  width: var(--tile-w);
+  height: var(--tile-h);
+  padding: 0;
+  border: none;
+  background: none;
+  flex: none;
+  line-height: 0;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.tile svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.28));
+}
+
+/* 横向きの牌は外枠だけ縦横を入れ替え、SVGは元の比率のまま回して中央に置く */
+.rotated {
+  width: var(--tile-h);
+  height: var(--tile-w);
+}
+
+.rotated svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--tile-w);
+  height: var(--tile-h);
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:hover {
+  transform: translateY(-4px);
+}
+
+.clickable:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.selected {
+  transform: translateY(-10px);
+}
+
+.selected svg {
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.35));
+}
+
+.dim {
+  filter: grayscale(0.7);
+  opacity: 0.45;
+}
+
+.marked::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 2.5px solid var(--accent);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.correct::after {
+  border-color: var(--ok);
+}
+
+.wrong::after {
+  border-color: var(--ng);
+}
+
+.caption {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--text-muted);
+}

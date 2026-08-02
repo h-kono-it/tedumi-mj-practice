@@ -1,0 +1,156 @@
+.h3 {
+  font-size: 17px;
+  margin: 28px 0 8px;
+}
+
+/* 出題の状況（場風・自風・ツモロン）を小さな札で並べる */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.chip {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--paper-sunk);
+  border: 1px solid var(--paper-edge);
+  color: var(--text-muted);
+}
+
+/* 和了形は狭い画面で折り返さず横スクロールさせる（面子の切れ目を保つため） */
+.handWrap {
+  overflow-x: auto;
+  padding-bottom: 18px;
+  margin-bottom: 8px;
+}
+
+.handWrap > * {
+  flex-wrap: nowrap;
+  width: max-content;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.rowFixed {
+  background: var(--paper-sunk);
+}
+
+.rowHead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rowTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.rowHint {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* 和了牌のキャプションが下にはみ出すので、牌のある行だけ余白を足す */
+.rowHead > div {
+  margin-top: 2px;
+  margin-bottom: 12px;
+}
+
+.fixedValue {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  padding: 12px 16px;
+}
+
+.totalLabel {
+  font-size: 13px;
+  color: var(--text-muted);
+  flex: none;
+}
+
+.totalValue {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 16px;
+  word-break: break-all;
+}
+
+.finalBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--paper-edge);
+}
+
+.big {
+  font-size: 18px;
+}
+
+/* 表の中や文中に小さく牌を並べるとき、行の高さを崩さないようにする */
+.tinyTiles {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  vertical-align: middle;
+}
+
+.misses {
+  background: var(--ng-bg);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.misses ul {
+  margin: 4px 0 0;
+}

@@ -1,0 +1,88 @@
+.figure {
+  --slot-w: 22px;
+  --slot-h: 31px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* 上段・下段の見出しは横スクロールさせたくないので、山とは別の列に置く */
+.labels {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: none;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.labels span {
+  height: var(--slot-h);
+  display: flex;
+  align-items: center;
+}
+
+.scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+  flex: 1 1 auto;
+}
+
+.wall {
+  display: flex;
+  gap: 2px;
+  width: max-content;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.slot {
+  width: var(--slot-w);
+  height: var(--slot-h);
+  display: block;
+  line-height: 0;
+}
+
+.empty {
+  border: 1px dashed var(--paper-edge);
+  border-radius: 3px;
+}
+
+/* 積まれた瞬間だけ上から落ちてくる。動きを減らす設定では出さない */
+@media (prefers-reduced-motion: no-preference) {
+  .slot > * {
+    animation: drop 0.22s ease-out;
+  }
+}
+
+@keyframes drop {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.counter {
+  margin: 14px 0 12px;
+  font-size: 15px;
+}
+
+.doneNote {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.tail {
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--text-muted);
+}

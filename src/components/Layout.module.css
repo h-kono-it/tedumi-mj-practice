@@ -1,0 +1,202 @@
+.shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 28px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 24px 80px;
+  align-items: start;
+}
+
+.nav {
+  position: sticky;
+  top: 28px;
+}
+
+.brand {
+  display: block;
+  text-decoration: none;
+  margin-bottom: 26px;
+}
+
+.brandTitle {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--paper);
+  line-height: 1.4;
+}
+
+.brandSub {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: rgb(250 246 234 / 0.6);
+  margin-top: 2px;
+}
+
+.chapter + .chapter {
+  margin-top: 22px;
+}
+
+.chapterHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgb(250 246 234 / 0.18);
+}
+
+.chapterNo {
+  font-family: var(--font-mincho);
+  font-size: 17px;
+  color: var(--accent);
+  flex: none;
+}
+
+.chapterTitle {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgb(250 246 234 / 0.9);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  text-decoration: none;
+  color: rgb(250 246 234 / 0.78);
+  font-size: 14px;
+  line-height: 1.4;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.link:hover {
+  background: rgb(250 246 234 / 0.08);
+  color: var(--paper);
+}
+
+.link[aria-current='page'] {
+  background: rgb(250 246 234 / 0.14);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+/* 目次の牌は装飾ではなく節番号そのもの。現在地の牌だけ浮かせる */
+.link[aria-current='page'] .navTile {
+  transform: translateY(-2px);
+}
+
+.navTile {
+  flex: none;
+  transition: transform 0.12s ease;
+}
+
+.navText {
+  min-width: 0;
+}
+
+.drillBadge {
+  flex: none;
+  margin-left: auto;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 0 4px;
+  line-height: 1.5;
+}
+
+.main {
+  min-width: 0;
+}
+
+.footer {
+  margin-top: 32px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pager {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+  background: rgb(250 246 234 / 0.1);
+  border-radius: 8px;
+  padding: 10px 16px;
+  color: var(--paper);
+  max-width: 48%;
+}
+
+.pager:hover {
+  background: rgb(250 246 234 / 0.18);
+}
+
+.pagerLabel {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: rgb(250 246 234 / 0.6);
+}
+
+.pagerTitle {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pagerNext {
+  margin-left: auto;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px 14px 60px;
+  }
+
+  .nav {
+    position: static;
+  }
+
+  .chapter + .chapter {
+    margin-top: 14px;
+  }
+
+  /* 狭い画面では章ごとに横スクロールの牌列にして、縦の場所を取らない */
+  .list {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+
+  .link {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 6px;
+    text-align: center;
+    font-size: 11px;
+    width: 76px;
+    flex: none;
+  }
+
+  .drillBadge {
+    display: none;
+  }
+}

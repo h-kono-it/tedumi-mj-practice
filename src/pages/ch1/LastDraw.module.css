@@ -1,0 +1,239 @@
+/* 山を一直線に伸ばした図。狭い画面では横スクロールさせる */
+.scroll {
+  overflow-x: auto;
+  padding: 2px 0 6px;
+}
+
+.strip {
+  display: flex;
+  width: max-content;
+  align-items: flex-start;
+}
+
+/* 山ぜんぶの図は 68幢ある。幅に合わせて縮め、どの画面でも全体が一目で入るようにする */
+.mini {
+  gap: 1px;
+  width: 100%;
+  min-width: 240px;
+}
+
+.zoom {
+  gap: 2px;
+}
+
+/* --- 幢（上段・下段の2枚） --- */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: none;
+}
+
+/* 生牌と王牌の境目。ここを越えた牌はもうツモれない */
+.mini .boundary {
+  margin-right: 5px;
+}
+
+.zoom .boundary {
+  margin-right: 9px;
+}
+
+.cell {
+  display: block;
+  border: 1px solid var(--paper-edge);
+  border-radius: 2px;
+  background: var(--paper);
+  padding: 0;
+}
+
+.mini .stack {
+  flex: 1 1 0;
+  min-width: 3px;
+}
+
+.mini .cell {
+  width: 100%;
+  height: 8px;
+}
+
+.zoom .cell {
+  width: 20px;
+  height: 16px;
+}
+
+.tag {
+  display: block;
+  margin-top: 3px;
+  font-size: 9px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--text-muted);
+  white-space: nowrap;
+  min-height: 12px;
+}
+
+/* --- 牌の状態 --- */
+.live {
+  background: var(--paper);
+}
+
+/* 配牌で取られた牌 */
+.dealt {
+  background: transparent;
+  border-style: dashed;
+}
+
+/* ツモで取られた牌 */
+.drawn {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--accent-strong);
+}
+
+/* 最後にツモれる1枚 */
+.haitei {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+
+.haiteiGone {
+  background: transparent;
+  border-width: 2px;
+  border-color: var(--ok);
+}
+
+/* カンの補充で王牌へ移った牌。もう誰もツモれない */
+.moved {
+  background: var(--ng);
+  border-color: var(--ng);
+}
+
+.rinshan,
+.dead {
+  background: var(--accent);
+  border-color: var(--accent-strong);
+}
+
+.rinshanGone {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--accent-strong);
+}
+
+.indicator {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+/* --- ドリルで牌を選ぶ --- */
+.pickable {
+  cursor: pointer;
+  appearance: none;
+}
+
+.pickable:disabled {
+  cursor: not-allowed;
+}
+
+.pickable:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+/* 枠は box-shadow で描いて、選んでも図がずれないようにする */
+.picked {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.correct {
+  box-shadow: 0 0 0 2px var(--ok);
+}
+
+.wrong {
+  box-shadow: 0 0 0 2px var(--ng);
+}
+
+/* --- 図の説明 --- */
+.figCaption {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.figCaption + .scroll {
+  margin-bottom: 10px;
+}
+
+.legend {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+}
+
+.chip {
+  width: 12px;
+  height: 14px;
+  border-radius: 2px;
+  border: 1px solid var(--paper-edge);
+  flex: none;
+}
+
+/* --- 残り回数の表示 --- */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 14px 0;
+  padding: 10px 14px;
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  border-radius: 8px;
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.statLabel {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.statBig {
+  font-size: 22px;
+  color: var(--accent-strong);
+}
+
+.readout {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.note {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.pickHint {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+
+.sub {
+  font-size: 17px;
+  margin: 24px 0 12px;
+}

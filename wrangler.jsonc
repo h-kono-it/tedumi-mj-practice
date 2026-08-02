@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "tedumi-mj-practice",
+  "compatibility_date": "2026-08-01",
+  // サーバー側のロジックを持たない静的サイトなので、Workerスクリプトは置かず
+  // ビルド成果物をそのまま配信する。ルーティングはハッシュなので SPA フォールバックは不要だが、
+  // 直リンクや打ち間違いを index.html に寄せておく。
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

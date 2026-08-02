@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
+  <rect width="60" height="60" rx="12" fill="#1d5240" />
+  <rect x="14" y="7" width="32" height="46" rx="5" fill="#e8e0cb" />
+  <rect x="14" y="7" width="32" height="43" rx="5" fill="#faf6ea" />
+  <text
+    x="30"
+    y="26"
+    text-anchor="middle"
+    font-size="17"
+    font-family="'Hiragino Mincho ProN','Yu Mincho',serif"
+    fill="#241f1b"
+  >一</text>
+  <text
+    x="30"
+    y="45"
+    text-anchor="middle"
+    font-size="17"
+    font-family="'Hiragino Mincho ProN','Yu Mincho',serif"
+    fill="#c0392b"
+  >萬</text>
+</svg>

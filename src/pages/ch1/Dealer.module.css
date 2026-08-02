@@ -1,0 +1,154 @@
+/* 卓を上から見た図。手前（下）が最初にサイコロを振る人 */
+.table {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 8px;
+  max-width: 360px;
+  margin: 0 auto 18px;
+}
+
+.seat {
+  border: 2px solid var(--paper-edge);
+  border-radius: 8px;
+  background: var(--paper);
+  padding: 8px 6px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.4;
+  position: relative;
+}
+
+.top {
+  grid-area: 1 / 2;
+}
+
+.left {
+  grid-area: 2 / 1;
+}
+
+.right {
+  grid-area: 2 / 3;
+}
+
+.bottom {
+  grid-area: 3 / 2;
+}
+
+.center {
+  grid-area: 2 / 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--felt);
+  color: var(--paper);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  min-height: 56px;
+}
+
+.seatName {
+  display: block;
+  font-weight: 700;
+}
+
+.counts {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* 出目そのものに当たった数字。ここが「当たり」だと分かるようにする */
+.hit {
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.wind {
+  position: absolute;
+  top: -9px;
+  left: -9px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.temp {
+  border-color: var(--accent);
+}
+
+.starter {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.starter .badge {
+  background: var(--ok);
+}
+
+/* --- サイコロ --- */
+.dice {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+}
+
+.die {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+
+.dieBody {
+  fill: var(--paper);
+  stroke: var(--paper-edge);
+  stroke-width: 1.5;
+}
+
+.pip {
+  fill: var(--ng);
+}
+
+.diceTotal {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* --- 手順 --- */
+.steps {
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+
+.stepNow {
+  color: var(--text);
+}
+
+.stepDone {
+  color: var(--text-muted);
+}
+
+.steps li strong {
+  color: var(--accent-strong);
+}

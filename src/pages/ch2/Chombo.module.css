@@ -1,0 +1,141 @@
+.groupTitle {
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  color: var(--accent-strong);
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--paper-edge);
+  margin-bottom: 4px;
+}
+
+.item {
+  padding: 20px 0;
+  border-bottom: 1px dashed var(--paper-edge);
+}
+
+.item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.itemTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+/* 番号は本文ではなく目印なので、牌の背のような小さな四角に収める */
+.itemNo {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  translate: 0 2px;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 6em 1fr;
+  gap: 8px 14px;
+  margin: 0;
+  font-size: 15px;
+}
+
+.detail dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border: 1px solid var(--paper-edge);
+  border-radius: 4px;
+  background: var(--paper-sunk);
+  text-align: center;
+  align-self: start;
+  padding: 2px 0;
+  translate: 0 4px;
+}
+
+.detail dd {
+  margin: 0;
+}
+
+.fig {
+  margin-top: 16px;
+  background: var(--paper-sunk);
+  border: 1px solid var(--paper-edge);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.figRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.figLabel {
+  flex: none;
+  width: 8.5em;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* caption は牌の下に絶対配置されるので、行の下に余白を確保しておく */
+.figTiles {
+  padding-bottom: 14px;
+  min-width: 0;
+}
+
+.figNote {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 2;
+}
+
+.habits {
+  padding-left: 1.3em;
+}
+
+.habits li {
+  margin-bottom: 0.6em;
+}
+
+@media (max-width: 560px) {
+  .detail {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .detail dt {
+    width: 6em;
+    translate: 0 0;
+    margin-top: 6px;
+  }
+
+  .detail dd {
+    margin-bottom: 6px;
+  }
+
+  .figRow {
+    display: block;
+  }
+
+  .figLabel {
+    display: block;
+    width: auto;
+    margin-bottom: 4px;
+  }
+}

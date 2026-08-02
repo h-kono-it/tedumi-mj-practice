@@ -1,0 +1,93 @@
+.drill {
+  border: 2px solid var(--paper-edge);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-top: 24px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 18px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.headTitle {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.stats {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.body {
+  padding: 22px 20px;
+  background: var(--paper);
+}
+
+.instruction {
+  font-weight: 700;
+  margin: 0 0 18px;
+  font-size: 15px;
+}
+
+.foot {
+  padding: 16px 20px;
+  background: var(--paper-sunk);
+  border-top: 1px solid var(--paper-edge);
+}
+
+.result {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  font-size: 15px;
+  animation: rise 0.18s ease-out;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.verdict {
+  flex: none;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.correct .verdict {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.wrong .verdict {
+  background: var(--ng-bg);
+  color: var(--ng);
+}
+
+/* 解説には表や牌の列が入る。min-width:0 がないと flex 子要素が縮まず、
+   中身の幅がそのままカードを押し広げてしまう */
+.explain {
+  flex: 1;
+  min-width: 0;
+}
+
+.explain > :last-child {
+  margin-bottom: 0;
+}

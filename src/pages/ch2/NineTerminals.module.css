@@ -1,0 +1,129 @@
+.h3 {
+  font-size: 16px;
+  margin: 28px 0 8px;
+  letter-spacing: 0.04em;
+}
+
+/* 牌の caption は絶対配置なので、行の下に余白をとっておく */
+.kindRow,
+.compareTiles,
+.breakdownTiles,
+.handWrap {
+  padding-bottom: 16px;
+  min-width: 0;
+}
+
+.kindNote {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.compare {
+  display: grid;
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.compareCase {
+  background: var(--paper-sunk);
+  border: 1px solid var(--paper-edge);
+  border-radius: 8px;
+  padding: 14px 16px 4px;
+}
+
+.compareText {
+  font-size: 14px;
+  line-height: 2;
+  margin: 0 0 10px;
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.ng {
+  color: var(--ng);
+}
+
+/* --- ドリル --- */
+.handWrap {
+  margin-bottom: 4px;
+  /* 選択中の牌が上に浮くので、その分の高さを確保する */
+  padding-top: 12px;
+}
+
+/* 配牌と第一ツモの切れ目 */
+.drawGap {
+  width: 18px;
+  flex: none;
+}
+
+.countLine {
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+
+.countHint {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-left: 6px;
+}
+
+.askLine {
+  font-weight: 700;
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+
+/* --- 答え合わせ --- */
+.breakdown {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  border-radius: 8px;
+  padding: 12px 14px 0;
+  margin-bottom: 12px;
+}
+
+.breakdownLabel {
+  flex: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding-top: 12px;
+}
+
+.formula {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.point {
+  font-size: 13px;
+  color: var(--text-muted);
+  border-left: 3px solid var(--paper-edge);
+  padding-left: 10px;
+  margin-bottom: 0;
+}
+
+@media (min-width: 700px) {
+  .compare {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .breakdown {
+    display: block;
+    padding-top: 10px;
+  }
+
+  .breakdownLabel {
+    display: block;
+    padding-top: 0;
+    margin-bottom: 6px;
+  }
+}

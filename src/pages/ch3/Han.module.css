@@ -1,0 +1,110 @@
+.h3 {
+  font-size: 17px;
+  margin: 28px 0 8px;
+}
+
+.situation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 14px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--paper-sunk);
+  border: 1px solid var(--paper-edge);
+  color: var(--text-muted);
+}
+
+.indicators {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.indicatorLabel {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* 面子の切れ目を保ちたいので、狭い画面では折り返さず横スクロールさせる */
+.handWrap {
+  overflow-x: auto;
+  padding-bottom: 18px;
+  margin-bottom: 4px;
+}
+
+.handWrap > * {
+  flex-wrap: nowrap;
+  width: max-content;
+}
+
+.question {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.questionLabel {
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.ok {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.ng {
+  color: var(--ng);
+  font-weight: 700;
+}
+
+.doraRow {
+  color: var(--text-muted);
+}
+
+.big {
+  font-size: 18px;
+}
+
+.tinyTiles {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.missBox {
+  background: var(--ng-bg);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.missBox ul {
+  margin: 4px 0 0;
+}

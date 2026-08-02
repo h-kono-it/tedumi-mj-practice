@@ -1,0 +1,303 @@
+.h3 {
+  font-size: 16px;
+  margin: 28px 0 8px;
+  letter-spacing: 0.04em;
+}
+
+/* --- ツモの分け方を2枚並べる --- */
+.shareGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 16px 0 20px;
+}
+
+.shareBox {
+  background: var(--paper-sunk);
+  border: 1px solid var(--paper-edge);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.shareTitle {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.shareBody {
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+
+.shareValue {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.shareNote {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* 手順は順番どおりになぞるものなので番号付きで残す */
+.steps {
+  margin: 14px 0 16px;
+  padding-left: 1.4em;
+}
+
+.steps li {
+  margin-bottom: 0.5em;
+}
+
+/* --- 出題の内容 --- */
+.qList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 6px 18px;
+  margin: 0;
+}
+
+.qItem {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.qItem dt {
+  flex: none;
+  width: 5.5em;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.qItem dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.qLine {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* --- 卓の図。東家を手前に置き、四方に座らせる --- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-width: 420px;
+  margin: 18px auto 6px;
+}
+
+.cell {
+  display: flex;
+  min-width: 0;
+}
+
+.posW {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.posN {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.center {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.posS {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.posE {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.seat {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  padding: 7px 8px;
+  border: 1px dashed var(--paper-edge);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.seatWinner {
+  border-style: solid;
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.seatLoser {
+  border-style: solid;
+  border-color: var(--ng);
+  background: var(--ng-bg);
+}
+
+.seatHead {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.seatName {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.seatKind {
+  font-size: 11px;
+  color: var(--text-muted);
+  border: 1px solid var(--paper-edge);
+  border-radius: 3px;
+  padding: 0 4px;
+  background: var(--paper-sunk);
+}
+
+.roleTag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.seatWinner .roleTag {
+  color: var(--ok);
+}
+
+.seatLoser .roleTag {
+  color: var(--ng);
+}
+
+.field {
+  display: block;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* 数字の増減ボタンは狭い枠だと点数を隠してしまうので消す */
+.input::-webkit-outer-spin-button,
+.input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.input {
+  appearance: textfield;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 4px 6px;
+  border: 1.5px solid var(--paper-edge);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.input:disabled {
+  background: var(--paper-sunk);
+  color: var(--text-muted);
+}
+
+.markOk,
+.markNg {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.markOk {
+  color: var(--ok);
+}
+
+.markNg {
+  color: var(--ng);
+}
+
+/* 卓の中央。場に出ているものをここに置く */
+.centerBox {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 8px 4px;
+  border-radius: 8px;
+  background: var(--felt);
+  color: var(--paper);
+  text-align: center;
+}
+
+.centerMain {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.centerSub {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.boardNote {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 0 0 4px;
+}
+
+/* --- 答え合わせ --- */
+
+/*
+ * 解説は横並びの枠に入るので、中の表が枠を押し広げないように幅の下限を切る。
+ * minmax(0, 1fr) にすると、中身の最小幅に引きずられなくなる。
+ */
+.explainBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.answerLine {
+  margin-bottom: 10px;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  border-left: 3px solid var(--paper-edge);
+  padding-left: 10px;
+  margin: 12px 0 0;
+  line-height: 2;
+}

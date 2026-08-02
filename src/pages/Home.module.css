@@ -1,0 +1,163 @@
+.hero {
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 40px 36px 0;
+  overflow: hidden;
+}
+
+.heroTitle {
+  font-size: clamp(26px, 4.4vw, 40px);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  margin-bottom: 14px;
+}
+
+.heroTitle em {
+  font-style: normal;
+  color: var(--accent-strong);
+}
+
+.heroLead {
+  font-size: 16px;
+  color: var(--text-muted);
+  max-width: 34em;
+  margin-bottom: 28px;
+}
+
+/* 17幢×2段の山。上段を少し上にずらして重ね、2段に積まれた状態を正面から見せる */
+.wall {
+  display: flex;
+  justify-content: center;
+  margin: 0 -36px;
+  padding: 0 12px;
+  overflow: hidden;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: -1px;
+}
+
+/* 牌の高さは幅の1.4倍。重なりを牌1枚分より少し浅くして、上段が下段に乗った形にする */
+.stackTop {
+  margin-bottom: -30px;
+  position: relative;
+  z-index: 1;
+}
+
+.stackBottom {
+  transform: translateY(6px);
+}
+
+.dice {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: -18px 0 -10px;
+  position: relative;
+  z-index: 2;
+}
+
+.die {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.25);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  padding: 5px;
+}
+
+.pip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ng);
+  align-self: center;
+  justify-self: center;
+}
+
+/* --- 章の一覧 --- */
+.chapters {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.chapter {
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 24px 28px;
+}
+
+.chapterHead {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.chapterNo {
+  font-family: var(--font-mincho);
+  font-size: 26px;
+  color: var(--accent-strong);
+  line-height: 1;
+}
+
+.chapterTitle {
+  font-size: 21px;
+}
+
+.chapterSub {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+
+.sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.section {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid var(--paper-edge);
+  border-radius: 8px;
+  padding: 7px 13px 7px 9px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 0.12s ease, transform 0.12s ease;
+}
+
+.section:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.sectionNo {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding: 28px 20px 0;
+  }
+
+  .wall {
+    margin: 0 -20px;
+  }
+}
