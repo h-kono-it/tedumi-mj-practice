@@ -8,9 +8,32 @@
   align-items: start;
 }
 
+/* 目次は13節あって画面より高くなることがある。自前のスクロール領域を持たせて
+   本文と独立して動かす。overscroll-behavior がないと、端まで来たときに
+   ホイールが本文側へ流れて「本文を読み切らないと目次が動かない」状態になる */
 .nav {
   position: sticky;
   top: 28px;
+  max-height: calc(100vh - 56px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(250 246 234 / 0.3) transparent;
+  /* スクロールバーの分だけ内側に余白を取り、リンクの文字と重ならないようにする */
+  padding-right: 6px;
+}
+
+.nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.nav::-webkit-scrollbar-thumb {
+  background: rgb(250 246 234 / 0.3);
+  border-radius: 3px;
+}
+
+.nav::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .brand {
@@ -168,8 +191,12 @@
     padding: 18px 14px 60px;
   }
 
+  /* 1カラムになる幅では目次が上に載るので、独立スクロールは解除する */
   .nav {
     position: static;
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
   }
 
   .chapter + .chapter {
