@@ -108,3 +108,49 @@
 .missBox ul {
   margin: 4px 0 0;
 }
+
+/* 合計飜の入力。選択肢だと当てずっぽうが効いてしまうので数値で答えさせる */
+.totalRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.totalInput {
+  width: 92px;
+  padding: 8px 12px;
+  border: 2px solid var(--paper-edge);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 19px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.totalInput:focus-visible {
+  border-color: var(--accent);
+}
+
+.totalInput:disabled {
+  opacity: 1;
+}
+
+.inputOk {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.inputNg {
+  border-color: var(--ng);
+  background: var(--ng-bg);
+  color: var(--ng);
+}
+
+.totalUnit {
+  font-size: 14px;
+  color: var(--text-muted);
+}

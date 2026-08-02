@@ -406,17 +406,22 @@ export function Han() {
 
   const [picked, setPicked] = useState<string[]>([])
   const [doraPick, setDoraPick] = useState<number | null>(null)
+  const [totalInput, setTotalInput] = useState('')
   const [shown, setShown] = useState(question)
   if (shown !== question) {
     setShown(question)
     setPicked([])
     setDoraPick(null)
+    setTotalInput('')
   }
 
   const { ctx, answers, doraAnswer, choices } = question
   const hand = question.result
   const decomp = hand.decomposition as Decomposition
   const dora = hand.dora
+  // 役なしは和了れないので飜を合計する意味がなく、役満は飜数で数えない
+  const asksTotal = !hand.noYaku && hand.yakumanMultiplier === 0
+  const totalOk = !asksTotal || Number(totalInput) === hand.han
 
   const toggle = (name: string) => {
     if (judged) return
@@ -439,7 +444,7 @@ export function Han() {
     ]
 
     drill.judge(
-      missed.length === 0 && wrong.length === 0 && doraOk,
+      missed.length === 0 && wrong.length === 0 && doraOk && totalOk,
       <>
         {hand.noYaku ? (
           <p>
@@ -450,6 +455,13 @@ export function Han() {
             役 <b>{hand.yakuHan}飜</b> ＋ ドラ <b>{dora.total}飜</b> ＝ 合計{' '}
             <b className={styles.big}>{hand.han}飜</b>
             {hand.payment?.limitLabel ? `（${hand.payment.limitLabel}）` : ''}
+          </p>
+        )}
+
+        {asksTotal && (
+          <p className={totalOk ? styles.ok : styles.ng}>
+            合計の回答：<b>{totalInput}飜</b>
+            {totalOk ? ' — 正解' : ` — 正しくは ${hand.han}飜`}
           </p>
         )}
 
@@ -728,13 +740,16 @@ export function Han() {
           title="成立している役をすべて選ぶ"
           instruction={
             <>
-              下の手と状況で<strong>成立している役をすべて</strong>選び、あわせて
-              <strong>ドラが何飜か</strong>も答える。選択肢には成立していない役も混ざっている。
+              下の手と状況で<strong>成立している役をすべて</strong>選び、
+              <strong>ドラが何飜か</strong>と<strong>合計が何飜か</strong>まで答える。
+              選択肢には成立していない役も混ざっている。
             </>
           }
           state={drill}
           onCheck={check}
-          canCheck={picked.length > 0 && doraPick !== null}
+          canCheck={
+            picked.length > 0 && doraPick !== null && (!asksTotal || totalInput.trim() !== '')
+          }
         >
           <Situation ctx={ctx} />
           <div className={styles.handWrap}>
@@ -792,6 +807,33 @@ export function Han() {
               ))}
             </Choices>
           </div>
+
+          {asksTotal && (
+            <div className={styles.question}>
+              <label className={styles.questionLabel} htmlFor="han-total">
+                合計は何飜（役 ＋ ドラ）
+              </label>
+              <div className={styles.totalRow}>
+                <input
+                  id="han-total"
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
+                  max={26}
+                  className={[
+                    styles.totalInput,
+                    judged ? (totalOk ? styles.inputOk : styles.inputNg) : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                  value={totalInput}
+                  onChange={(e) => setTotalInput(e.target.value)}
+                  disabled={judged}
+                />
+                <span className={styles.totalUnit}>飜</span>
+              </div>
+            </div>
+          )}
         </Drill>
       </Card>
     </>
