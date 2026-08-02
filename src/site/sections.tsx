@@ -65,8 +65,9 @@ export const CHAPTERS: ChapterDef[] = [
     subtitle: '符を数え、飜を数え、誰がいくら払うかまで',
     sections: [
       { slug: '3-0', no: '3.0', title: '大まかな計算方法', tile: '1s', drill: false, Page: Overview },
-      { slug: '3-1', no: '3.1', title: '符計算', tile: '2s', drill: true, Page: Fu },
-      { slug: '3-2', no: '3.2', title: '飜数計算', tile: '3s', drill: true, Page: Han },
+      // 実戦では先に飜を数え、満貫に届かないときだけ符を数える。その順に並べる
+      { slug: '3-1', no: '3.1', title: '飜数計算', tile: '2s', drill: true, Page: Han },
+      { slug: '3-2', no: '3.2', title: '符計算', tile: '3s', drill: true, Page: Fu },
       { slug: '3-3', no: '3.3', title: '点数計算', tile: '4s', drill: true, Page: Points },
       { slug: '3-4', no: '3.4', title: '誰にいくら？', tile: '5s', drill: true, Page: Payment },
     ],

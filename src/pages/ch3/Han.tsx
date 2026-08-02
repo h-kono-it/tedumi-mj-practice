@@ -22,7 +22,7 @@ import type { Tile as TileType } from '../../core/tile'
 import styles from './Han.module.css'
 
 /**
- * 3.2 飜数計算
+ * 3.1 飜数計算
  *
  * 符と違って飜は「見落とし」と「思い込み」で外す。
  * なので出題では、その手に無い役も選択肢に混ぜて、両方を練習させる。
@@ -537,7 +537,7 @@ export function Han() {
   return (
     <>
       <Card>
-        <Heading no="3.2">飜数計算</Heading>
+        <Heading no="3.1">飜数計算</Heading>
         <Lead>飜は符と違って足し忘れが直接失点になります。まず「役が要る」ところから。</Lead>
 
         <h3 className={styles.h3}>役が1つもなければ和了れない</h3>

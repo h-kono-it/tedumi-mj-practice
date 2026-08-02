@@ -23,7 +23,7 @@ import type { Tile as TileType } from '../../core/tile'
 import styles from './Fu.module.css'
 
 /**
- * 3.1 符計算
+ * 3.2 符計算
  *
  * 符は「20符から始めて足していく」だけの作業なので、
  * ドリルも和了形をひとつ出して、内訳を1項目ずつ積み上げさせる形にする。
@@ -475,7 +475,7 @@ export function Fu() {
   return (
     <>
       <Card>
-        <Heading no="3.1">符計算</Heading>
+        <Heading no="3.2">符計算</Heading>
         <Lead>20符から始めて、足せるものを足し、最後に10符単位へ切り上げる。それだけです。</Lead>
 
         <p>

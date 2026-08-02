@@ -31,8 +31,8 @@ export function Overview() {
                 リーチ、タンヤオ、役牌…と数え、ドラを足します。
                 <strong>役が1つもなければ和了れません</strong>。ドラは役ではないので、ドラだけでは和了れない点に注意。
               </p>
-              <a className={styles.stepLink} href="#/3-2">
-                → 3.2 飜数計算へ
+              <a className={styles.stepLink} href="#/3-1">
+                → 3.1 飜数計算へ
               </a>
             </div>
           </li>
@@ -44,8 +44,8 @@ export function Overview() {
                 20符から始めて、刻子・雀頭・待ちの形・ツモかロンかで足していき、最後に10符単位に切り上げます。
                 <strong>4飜以上なら符を数えなくても点数が変わらない</strong>ことが多いので、先に飜を数えるのが早道です。
               </p>
-              <a className={styles.stepLink} href="#/3-1">
-                → 3.1 符計算へ
+              <a className={styles.stepLink} href="#/3-2">
+                → 3.2 符計算へ
               </a>
             </div>
           </li>
