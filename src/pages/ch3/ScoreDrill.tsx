@@ -180,13 +180,26 @@ function Situation({ ctx, loser }: { ctx: WinContext; loser: Seat }) {
           </span>
         ))}
       </div>
-      <div className={styles.indicator}>
-        <span className={styles.indicatorLabel}>ドラ表示牌</span>
-        <TileRow>
-          {(ctx.doraIndicators ?? []).map((t, i) => (
-            <Tile key={i} tile={t} size={28} />
-          ))}
-        </TileRow>
+      <div className={styles.indicators}>
+        <div className={styles.indicator}>
+          <span className={styles.indicatorLabel}>ドラ表示牌</span>
+          <TileRow>
+            {(ctx.doraIndicators ?? []).map((t, i) => (
+              <Tile key={i} tile={t} size={28} />
+            ))}
+          </TileRow>
+        </div>
+        {/* 裏ドラは立直して和了ったときだけめくる */}
+        {ctx.uraIndicators && (
+          <div className={styles.indicator}>
+            <span className={styles.indicatorLabel}>裏ドラ表示牌</span>
+            <TileRow>
+              {ctx.uraIndicators.map((t, i) => (
+                <Tile key={i} tile={t} size={28} />
+              ))}
+            </TileRow>
+          </div>
+        )}
       </div>
     </div>
   )
@@ -224,6 +237,11 @@ function TotalExplain({ q }: { q: TotalQuestion }) {
             {result.dora.red > 0 && (
               <li>
                 赤ドラ<span className={styles.listNum}>{result.dora.red}飜</span>
+              </li>
+            )}
+            {result.dora.ura > 0 && (
+              <li>
+                裏ドラ<span className={styles.listNum}>{result.dora.ura}飜</span>
               </li>
             )}
             {yakuman === 0 && (

@@ -38,6 +38,12 @@
   padding: 2px 8px;
 }
 
+.indicators {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
 .indicator {
   display: flex;
   align-items: center;

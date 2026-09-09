@@ -31,7 +31,13 @@ export interface ScoreScenario {
   roundWind?: number
   riichi?: boolean
   ippatsu?: boolean
+  /**
+   * ドラ表示牌。槓があるとカンドラが即めくられるので、槓の数だけ増える。
+   * 立直しているなら同じ枚数の裏ドラ表示牌も要る（`uraIndicators`）。
+   */
   doraIndicators?: Tile[]
+  /** 裏ドラ表示牌。立直していない手では見ないので置かない */
+  uraIndicators?: Tile[]
   /** この形で押さえてほしい一点。答え合わせの最後に出す */
   point: string
 }
@@ -47,6 +53,7 @@ export function scenarioCtx(s: ScoreScenario): WinContext {
     riichi: s.riichi,
     ippatsu: s.ippatsu,
     doraIndicators: s.doraIndicators,
+    uraIndicators: s.uraIndicators,
   }
 }
 
@@ -65,6 +72,7 @@ export const SCORE_SCENARIOS: ScoreScenario[] = [
     winningTile: '7z',
     riichi: true,
     doraIndicators: ['3m'],
+    uraIndicators: ['1p'],
     point: '七対子は25符固定。ロンでもツモでも、待ちが何でも25符。数えずに決め打ってよい。',
   },
   {
@@ -80,6 +88,7 @@ export const SCORE_SCENARIOS: ScoreScenario[] = [
     winningTile: '5s',
     riichi: true,
     doraIndicators: ['9m'],
+    uraIndicators: ['3p'],
     point: '嵌張待ちは2符。20＋10＋2＝32で切り上げて40符。両面なら30符なので、待ちの形だけで1段階変わる。',
   },
   {
@@ -97,6 +106,7 @@ export const SCORE_SCENARIOS: ScoreScenario[] = [
     winningTile: '4s',
     riichi: true,
     doraIndicators: ['9s'],
+    uraIndicators: ['5s'],
     point: '中張牌の暗刻は4符。20＋10＋4＝34で40符。同じ立直のみでも30符1飜1000点との差が出る。',
   },
   {
@@ -123,6 +133,7 @@ export const SCORE_SCENARIOS: ScoreScenario[] = [
     riichi: true,
     ippatsu: true,
     doraIndicators: ['9m'],
+    uraIndicators: ['1p'],
     point: '親の和了は子の1.5倍。符と飜の出し方は同じで、最後にかける倍率だけが4倍から6倍に変わる。',
   },
   {
@@ -140,8 +151,10 @@ export const SCORE_SCENARIOS: ScoreScenario[] = [
     winningTile: '9p',
     seatWind: 1,
     roundWind: 1,
-    doraIndicators: ['9m'],
-    point: '字牌の暗槓は32符。20＋10＋32＝62で70符。槓が入ったら符を数え直す。',
+    doraIndicators: ['9m', '3s'],
+    point:
+      '字牌の暗槓は32符。20＋10＋32＝62で70符。槓が入ったら符を数え直す。' +
+      'ドラ表示牌が2枚あるのは、槓をした時点でカンドラがめくられているため。',
   },
   {
     // 鳴いた役牌のみ。実戦でいちばん出る安手

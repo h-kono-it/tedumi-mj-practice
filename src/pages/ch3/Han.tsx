@@ -93,6 +93,7 @@ const HAN_SCENARIOS: Scenario[] = [
       tsumo: true,
       riichi: true,
       doraIndicators: ['1m'],
+      uraIndicators: ['9p'],
     }),
     lures: ['三色同順', '二盃口', '一気通貫', '混全帯幺九'],
     why: {
@@ -183,6 +184,7 @@ const HAN_SCENARIOS: Scenario[] = [
       winningTile: '1z',
       riichi: true,
       doraIndicators: ['9m'],
+      uraIndicators: ['2m'],
     }),
     lures: ['対々和', '清老頭', '混全帯幺九', '三暗刻'],
     why: {

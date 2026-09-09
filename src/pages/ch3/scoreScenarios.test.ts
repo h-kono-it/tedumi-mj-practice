@@ -18,6 +18,23 @@ describe('点数計算ドリルの出題データ', () => {
     },
   )
 
+  it('槓の数だけドラ表示牌が増える（カンドラは即めくり）', () => {
+    for (const scenario of SCORE_SCENARIOS) {
+      const kans = (scenario.called ?? []).filter((m) => m.kind === 'kantsu').length
+      expect(scenario.doraIndicators ?? []).toHaveLength(1 + kans)
+    }
+  })
+
+  it('立直した手には裏ドラ表示牌がある。枚数はドラ表示牌と同じ', () => {
+    for (const scenario of SCORE_SCENARIOS) {
+      if (!scenario.riichi) {
+        expect(scenario.uraIndicators).toBeUndefined()
+        continue
+      }
+      expect(scenario.uraIndicators ?? []).toHaveLength((scenario.doraIndicators ?? []).length)
+    }
+  })
+
   it('符が偏らないように、複数の符が出題される', () => {
     const fus = new Set(
       SCORE_SCENARIOS.map((s) => evaluateHand(scenarioCtx(s), { loser: 3 }).fu?.fu),
