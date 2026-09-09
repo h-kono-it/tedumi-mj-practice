@@ -1,0 +1,191 @@
+/* --- 出題文 --- */
+.qLine {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.pickLabel {
+  margin: 14px 0 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* --- 手牌の状況 --- */
+.situation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--paper-edge);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+
+.indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.indicatorLabel {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* --- 符・飜の入力 --- */
+.inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inputLabel {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.input {
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  width: 5em;
+  text-align: right;
+  padding: 5px 8px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--text);
+}
+
+.input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.inputOk {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.inputNg {
+  border-color: var(--ng);
+  background: var(--ng-bg);
+}
+
+/* --- 答え合わせ --- */
+.answerLine {
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.ng {
+  color: var(--ng);
+}
+
+.sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  border-left: 3px solid var(--paper-edge);
+  padding-left: 10px;
+  margin: 10px 0 0;
+}
+
+.point {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  background: var(--paper-sunk);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* 役と符の内訳を横に並べる。役満のように片方しか出ないときは残った側が幅いっぱいになる */
+.breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.breakdownCol {
+  flex: 1 1 220px;
+  min-width: 0;
+  background: var(--paper-sunk);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.breakdownHead {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+}
+
+.list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  line-height: 1.9;
+}
+
+.listNum {
+  font-family: var(--font-mono);
+  flex: none;
+}
+
+.listTotal {
+  border-top: 1px solid var(--paper-edge);
+  margin-top: 4px;
+  padding-top: 4px;
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .breakdown {
+    flex-direction: column;
+  }
+}

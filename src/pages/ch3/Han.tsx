@@ -1,4 +1,4 @@
-import { Fragment, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Tile } from '../../components/Tile'
 import { Drill, useDrill } from '../../components/Drill'
 import {
@@ -6,7 +6,6 @@ import {
   Card,
   Choice,
   Choices,
-  Gap,
   Heading,
   Lead,
   Table,
@@ -14,7 +13,8 @@ import {
   numCell,
 } from '../../components/ui'
 import { isMenzen } from '../../core/hand'
-import type { CalledMeld, Decomposition, Group, WinContext } from '../../core/hand'
+import type { CalledMeld, Decomposition, WinContext } from '../../core/hand'
+import { HandView } from './HandView'
 import { evaluateHand } from '../../core/score'
 import type { HandResult } from '../../core/score'
 import { nextTile, parseTiles } from '../../core/tile'
@@ -325,34 +325,6 @@ function makeQuestion(): Question {
 }
 
 // ---------------------------------------------------------------- 表示部品
-
-function winningIndexOf(group: Group, ctx: WinContext): number | undefined {
-  if (!group.hasWinningTile) return undefined
-  const i = group.tiles.indexOf(ctx.winningTile)
-  return i < 0 ? undefined : i
-}
-
-/** 牌の下に添える注記。和了牌と、鳴いてきた面子であることを示す */
-function captionFor(group: Group, ctx: WinContext, index: number): string | undefined {
-  if (winningIndexOf(group, ctx) === index) return '和了牌'
-  if (index !== 0 || !group.called) return undefined
-  return group.open ? '鳴き' : '暗槓'
-}
-
-function HandView({ ctx, decomp }: { ctx: WinContext; decomp: Decomposition }) {
-  return (
-    <TileRow>
-      {decomp.groups.map((group, gi) => (
-        <Fragment key={gi}>
-          {gi > 0 && <Gap />}
-          {group.tiles.map((tile, ti) => (
-            <Tile key={ti} tile={tile} size={34} caption={captionFor(group, ctx, ti)} />
-          ))}
-        </Fragment>
-      ))}
-    </TileRow>
-  )
-}
 
 function Situation({ ctx }: { ctx: WinContext }) {
   const chips = [

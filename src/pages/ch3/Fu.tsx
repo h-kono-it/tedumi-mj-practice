@@ -1,4 +1,4 @@
-import { Fragment, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Tile } from '../../components/Tile'
 import { Drill, useDrill } from '../../components/Drill'
 import {
@@ -6,7 +6,6 @@ import {
   Card,
   Choice,
   Choices,
-  Gap,
   Heading,
   Lead,
   Sunk,
@@ -14,8 +13,9 @@ import {
   TileRow,
   numCell,
 } from '../../components/ui'
-import { isMenzen } from '../../core/hand'
+import { isMenzen, winningIndexOf } from '../../core/hand'
 import type { CalledMeld, Decomposition, Group, WinContext } from '../../core/hand'
+import { HandView } from './HandView'
 import { evaluateHand } from '../../core/score'
 import type { HandResult } from '../../core/score'
 import { parseTiles } from '../../core/tile'
@@ -220,12 +220,6 @@ function meldBadge(group: Group): string {
   return group.kind === 'kantsu' ? '明槓' : '鳴いた面子'
 }
 
-function winningIndexOf(group: Group, ctx: WinContext): number | undefined {
-  if (!group.hasWinningTile) return undefined
-  const i = group.tiles.indexOf(ctx.winningTile)
-  return i < 0 ? undefined : i
-}
-
 /**
  * 符の内訳を1行ずつの設問に変える。
  * 平和ツモのように `items` に面子が並ばない形でも、行は手の形から作って
@@ -333,29 +327,6 @@ function makeQuestion(): Question {
 
 function fuLabel(fu: number): string {
   return fu === 0 ? '0符' : `+${fu}符`
-}
-
-/** 牌の下に添える注記。符が変わるので、和了牌と鳴きの区別は必ず見せる */
-function captionFor(group: Group, ctx: WinContext, index: number): string | undefined {
-  if (winningIndexOf(group, ctx) === index) return '和了牌'
-  if (index !== 0 || !group.called) return undefined
-  return group.open ? '鳴き' : '暗槓'
-}
-
-/** 和了形を面子ごとに区切って並べる */
-function HandView({ ctx, decomp, size = 34 }: { ctx: WinContext; decomp: Decomposition; size?: number }) {
-  return (
-    <TileRow>
-      {decomp.groups.map((group, gi) => (
-        <Fragment key={gi}>
-          {gi > 0 && <Gap />}
-          {group.tiles.map((tile, ti) => (
-            <Tile key={ti} tile={tile} size={size} caption={captionFor(group, ctx, ti)} />
-          ))}
-        </Fragment>
-      ))}
-    </TileRow>
-  )
 }
 
 function Situation({ ctx }: { ctx: WinContext }) {

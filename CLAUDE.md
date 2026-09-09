@@ -38,6 +38,17 @@ src/
 
 `src/site/sections.tsx` が章と節の一覧。ページを足したらここに登録する。
 
+三章は点数まわりの共通部品を節どうしで使い回している。
+
+- `pages/ch3/scoreTable.ts` … 符×飜の一覧、ロン／ツモの額、選択肢の作り方（純粋関数）
+- `pages/ch3/ScoreGrid.tsx` … 早見表そのもの。`fuList` で範囲を変えられる
+- `pages/ch3/HandView.tsx` … 和了形を面子の切れ目つきで並べる
+- `pages/ch3/scoreScenarios.ts` … 3.6 の出題データ。符・飜・点数は `evaluateHand()` に計算させる
+- `pages/ch3/scoreDrillQuestions.ts` … 3.6 の出題ロジック。UIから切り離してテストしている
+
+出題データと出題ロジックには `*.test.ts` がある。手牌を足したら
+「和了形になっているか」「選択肢が4つ揃うか」がそこで確かめられる。
+
 ## 牌の表現（`src/core/tile.ts`）
 
 - `Tile` = `'1m'`〜`'9m'`（萬子）/ `'1p'`〜`'9p'`（筒子）/ `'1s'`〜`'9s'`（索子）/ `'1z'`〜`'7z'`（東南西北白發中）

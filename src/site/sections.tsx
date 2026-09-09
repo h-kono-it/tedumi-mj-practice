@@ -16,6 +16,8 @@ import { Fu } from '../pages/ch3/Fu'
 import { Han } from '../pages/ch3/Han'
 import { Points } from '../pages/ch3/Points'
 import { Payment } from '../pages/ch3/Payment'
+import { ScoreSheet } from '../pages/ch3/ScoreSheet'
+import { ScoreDrill } from '../pages/ch3/ScoreDrill'
 
 export interface SectionDef {
   /** URL のハッシュに使う。`#/1-2` の `1-2` */
@@ -70,6 +72,9 @@ export const CHAPTERS: ChapterDef[] = [
       { slug: '3-2', no: '3.2', title: '符計算', tile: '3s', drill: true, Page: Fu },
       { slug: '3-3', no: '3.3', title: '点数計算', tile: '4s', drill: true, Page: Points },
       { slug: '3-4', no: '3.4', title: '誰にいくら？', tile: '5s', drill: true, Page: Payment },
+      // 3.5 は卓の脇で引くための表、3.6 はそれを閉じて手を動かすための総合ドリル
+      { slug: '3-5', no: '3.5', title: '点数表', tile: '6s', drill: false, Page: ScoreSheet },
+      { slug: '3-6', no: '3.6', title: '点数計算ドリル', tile: '7s', drill: true, Page: ScoreDrill },
     ],
   },
 ]

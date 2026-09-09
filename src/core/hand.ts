@@ -407,3 +407,10 @@ export function numberSuitsOf(tiles: readonly Tile[]): Set<string> {
   }
   return suits
 }
+
+/** 和了牌がその面子の何枚目か。和了牌を含まない面子なら undefined */
+export function winningIndexOf(group: Group, ctx: WinContext): number | undefined {
+  if (!group.hasWinningTile) return undefined
+  const i = group.tiles.indexOf(ctx.winningTile)
+  return i < 0 ? undefined : i
+}

@@ -14,52 +14,12 @@
   white-space: nowrap;
 }
 
-.legend {
-  font-size: 13px;
-  color: var(--text-muted);
-  margin-bottom: 8px;
-}
-
 .note {
   font-size: 13px;
   color: var(--text-muted);
   border-left: 3px solid var(--paper-edge);
   padding-left: 10px;
   margin: 4px 0 0;
-}
-
-/* --- 早見表のセル。上段にロン、下段にツモを重ねる --- */
-.cell {
-  padding: 5px 10px;
-  line-height: 1.4;
-}
-
-.ron {
-  display: block;
-  font-weight: 700;
-}
-
-.tsumo {
-  display: block;
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-/* その符と飜の組み合わせが存在しないセル */
-.none {
-  display: block;
-  color: var(--text-muted);
-  line-height: 2.6;
-}
-
-/* 答え合わせのあと、引くべきだったセルを示す */
-.hit {
-  background: var(--ok-bg);
-  box-shadow: inset 0 0 0 2px var(--ok);
-}
-
-.hit .ron {
-  color: var(--ok);
 }
 
 /* --- ドリル --- */
