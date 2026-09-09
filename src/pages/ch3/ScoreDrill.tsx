@@ -366,7 +366,17 @@ function PickOne({
       {choices.map((v) => (
         <Choice
           key={v}
-          state={judged ? (v === answer ? 'correct' : v === picked ? 'wrong' : 'idle') : 'idle'}
+          state={
+            judged
+              ? v === answer
+                ? 'correct'
+                : v === picked
+                  ? 'wrong'
+                  : 'idle'
+              : v === picked
+                ? 'picked'
+                : 'idle'
+          }
           onClick={() => onPick(v)}
           disabled={judged}
         >
