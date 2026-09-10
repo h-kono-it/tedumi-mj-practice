@@ -580,6 +580,11 @@ function TotalDrill() {
       <>
         {question.asksHan && (
           <div className={styles.marks}>
+            <span>
+              飜の回答：
+              <b className={hanOk ? styles.ok : styles.ng}>{hanInput || '—'}飜</b>
+              {!hanOk && <span className={styles.ng}>（正しくは {expectedHan}飜）</span>}
+            </span>
             {question.asksFu && (
               <span>
                 符の回答：
@@ -587,11 +592,6 @@ function TotalDrill() {
                 {!fuOk && <span className={styles.ng}>（正しくは {expectedFu}符）</span>}
               </span>
             )}
-            <span>
-              飜の回答：
-              <b className={hanOk ? styles.ok : styles.ng}>{hanInput || '—'}飜</b>
-              {!hanOk && <span className={styles.ng}>（正しくは {expectedHan}飜）</span>}
-            </span>
           </div>
         )}
         <TotalExplain q={question} />
@@ -607,7 +607,7 @@ function TotalDrill() {
         title="手牌から点数まで"
         instruction={
           <>
-            和了した手をそのまま出します。<strong>符・飜・点数</strong>を順に答えてください。
+            和了した手をそのまま出します。<strong>飜・符・点数</strong>を順に答えてください。
             満貫以上なら符は聞きません。符が点数に効かないからで、
             <strong>聞かれないこと自体がやめてよい合図</strong>です。
           </>
@@ -627,6 +627,22 @@ function TotalDrill() {
 
         {question.asksHan && (
           <div className={styles.inputs}>
+            {/* 数える順は飜が先。飜の欄は常に出るので、符が消えても位置が動かない */}
+            <label className={styles.inputRow}>
+              <span className={styles.inputLabel}>飜</span>
+              <input
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={26}
+                className={[styles.input, judged && (hanOk ? styles.inputOk : styles.inputNg)]
+                  .filter(Boolean)
+                  .join(' ')}
+                value={hanInput}
+                onChange={(e) => setHanInput(e.target.value)}
+                disabled={judged}
+              />
+            </label>
             {question.asksFu && (
               <label className={styles.inputRow}>
                 <span className={styles.inputLabel}>符</span>
@@ -645,21 +661,6 @@ function TotalDrill() {
                 />
               </label>
             )}
-            <label className={styles.inputRow}>
-              <span className={styles.inputLabel}>飜</span>
-              <input
-                type="number"
-                inputMode="numeric"
-                min={1}
-                max={26}
-                className={[styles.input, judged && (hanOk ? styles.inputOk : styles.inputNg)]
-                  .filter(Boolean)
-                  .join(' ')}
-                value={hanInput}
-                onChange={(e) => setHanInput(e.target.value)}
-                disabled={judged}
-              />
-            </label>
           </div>
         )}
 
